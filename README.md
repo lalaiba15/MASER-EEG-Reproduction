@@ -72,3 +72,45 @@ Zhang, Y., Yu, Y., Li, H., Wu, A., Zeng, L.-L., & Hu, D. (2024). MASER: Enhancin
 
 ## Limitations
 This experiment uses only the first 10 subjects and a simplified model architecture. Its results are therefore not directly equivalent to the original paper's experimental results.
+## Assignment 03: Lightweight MASER Improvement
+
+### Overview
+This assignment implements and evaluates a lightweight MASER-inspired EEG reconstruction model. The objective is to reduce computational complexity while maintaining reconstruction performance.
+
+### Proposed Improvement
+The baseline architecture was modified by:
+- Reducing feature channels from 32 to 16.
+- Reducing EMamba blocks from 3 to 2.
+
+### Experimental Results
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Trainable Parameters | 6,713 | 2,297 |
+| nMSE | 0.149942 | 0.143726 |
+| PCC | 0.922366 | 0.925567 |
+| Inference Time (ms/window) | 0.523 | 0.1512 |
+
+The improved model achieved a 65.78% reduction in trainable parameters and approximately 71.09% lower inference time.
+
+### Results and Visualizations
+The `results/` folder contains:
+- `training_loss.png`
+- `model_comparison.png`
+- `inference_comparison.png`
+
+### Environment
+- Google Colab
+- NVIDIA T4 GPU
+- Python
+- PyTorch
+- MNE
+- NumPy
+- Scikit-learn
+- Matplotlib
+
+### Dataset
+PhysioNet EEG Motor Movement/Imagery Dataset.
+
+### Reproducibility
+Open `DL_Assignment_03_Improved_Model.ipynb` in Google Colab and execute the notebook cells in order. Dataset downloading and preprocessing are performed in the notebook.
